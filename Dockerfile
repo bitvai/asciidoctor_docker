@@ -4,6 +4,7 @@ LABEL org.opencontainers.image.authors="Bitvai Csaba"
 ENV ASCIIDOCTOR_VERSION=2.0.26 \
   ASCIIDOCTOR_PDF_VERSION=2.3.24 \
   ASCIIDOCTOR_DIAGRAM_VERSION=3.2.1 \
+  ASCIIDOCTOR_DIAGRAM_DITAAMINI_VERSION=1.0.3 \
   ASCIIDOCTOR_REVEALJS_VERSION=5.2.0 \
   ASCIIDOCTOR_ROUGE_VERSION=0.4.0 \
   ASCIIDOCTOR_LISTS_VERSION=1.1.2 \
@@ -30,11 +31,21 @@ RUN apk add --no-cache \
 	pandoc \
  && apk add --no-cache --virtual .rubymake \
 	build-base \
+	bison \
+	cairo-dev \
+	cmake \
+	flex \
+	gdk-pixbuf-dev \
+	glib-dev \
+	libxml2-dev \
+	pango-dev \
+	python3 \
 	wget \
  && npm install -g wavedrom-cli \
- && gem install --no-document \
+ && CMAKE_POLICY_VERSION_MINIMUM=3.5 gem install --no-document \
     "asciidoctor:${ASCIIDOCTOR_VERSION}" \
     "asciidoctor-diagram:${ASCIIDOCTOR_DIAGRAM_VERSION}" \
+    "asciidoctor-diagram-ditaamini:${ASCIIDOCTOR_DIAGRAM_DITAAMINI_VERSION}" \
 	"asciidoctor-pdf:${ASCIIDOCTOR_PDF_VERSION}" \
     "asciidoctor-lists:${ASCIIDOCTOR_LISTS_VERSION}" \
     "asciidoctor-mathematical:${ASCIIDOCTOR_MATHEMATICAL_VERSION}" \
